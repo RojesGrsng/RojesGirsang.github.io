@@ -350,7 +350,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:var(--
 .js .fig.in li:nth-child(1){transition-delay:350ms}.js .fig.in li:nth-child(2){transition-delay:480ms}.js .fig.in li:nth-child(3){transition-delay:610ms}
 @keyframes unveil{from{clip-path:inset(100% 0 0 0);transform:scale(1.14)}to{clip-path:inset(0);transform:none}}
 .js .portrait.in img{animation:unveil 1200ms var(--ease-out) both}
-.js .portrait:not(.in) img{clip-path:inset(100% 0 0 0)}
 
 /* kontak */
 .crow{transition:padding-left 400ms var(--ease-out)}
@@ -372,7 +371,6 @@ dialog.pm[open]::backdrop{animation:fade 350ms both;-webkit-backdrop-filter:blur
   .hero h1 .w>span{animation:none;transform:none}
   .stage .sample{transform:none}
   .js .shd::before{transform:none}.js .shd .code,.js .fig li{opacity:1;transform:none}
-  .js .portrait:not(.in) img{clip-path:none}
 }
 
 /* daftar alat keahlian: teks berjalan */
@@ -417,6 +415,29 @@ dialog.pm[open]::backdrop{animation:fade 350ms both;-webkit-backdrop-filter:blur
 .proj:hover .pic img{filter:saturate(1.12)}
 @media (max-width:40rem){.badge{display:none}.stage::after{width:90px;height:90px}.marq{transform:rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){.badge svg{animation:none}.stage::before,.stage::after{translate:none;transition:none}.glow{display:none}}
+
+/* jarak antarparagraf di bagian Tentang */
+.about p+p{margin-top:var(--space-md)}
+
+/* ===== bahasa, isi hero ===== */
+.nav ul{margin-left:auto}
+.lang{display:inline-flex;position:relative;flex:none;border:var(--rule-bar) solid var(--color-ink)}
+.lang::before{content:"";position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--color-ink);transition:transform 380ms var(--ease-out)}
+.lang[data-l="id"]::before{transform:translateX(100%)}
+.lang button{position:relative;z-index:1;min-width:46px;padding:6px 10px;border:0;background:transparent;color:var(--color-ink);font-family:var(--font-outlier);font-weight:500;font-size:var(--text-xs);cursor:pointer;transition:color 250ms}
+.lang button[aria-pressed="true"]{color:var(--color-paper)}
+html[lang="en"] .proj .pic::after{content:"View details"}
+body>:not(.bg):not(.glow):not(.prog):not(.navwrap):not(dialog){transition:opacity 220ms}
+html.swapping body>:not(.bg):not(.glow):not(.prog):not(.navwrap):not(dialog){opacity:0}
+.hero .lead{margin-bottom:var(--space-md)}
+.hero-note{max-width:52ch;color:var(--color-ink-2);margin-bottom:var(--space-xl);animation:rise 800ms var(--ease-out) both;animation-delay:820ms}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:var(--space-lg) var(--space-2xl);margin:var(--space-xl) 0 0;padding-top:var(--space-md);border-top:var(--rule-bar) solid var(--color-ink);animation:rise 800ms var(--ease-out) both;animation-delay:1050ms}
+.hero-stats div{display:flex;flex-direction:column-reverse;gap:var(--space-2xs)}
+.hero-stats dd{margin:0;font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl);line-height:1;letter-spacing:var(--tracking-display)}
+.hero-stats dt{max-width:15ch;font-size:var(--text-sm);font-weight:500;color:var(--color-muted)}
+.hero-stats .open dd::before{content:"";display:inline-block;width:.34em;height:.34em;margin-right:.3em;vertical-align:middle;border-radius:50%;background:var(--color-success);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 oklch(50% .12 150/.55)}70%,100%{box-shadow:0 0 0 .45em oklch(50% .12 150/0)}}
+@media (max-width:40rem){.hero-stats{grid-template-columns:repeat(2,minmax(0,auto))}.nav ul{margin-left:0}}
 </style>
 </head>
 <body>
@@ -427,6 +448,7 @@ dialog.pm[open]::backdrop{animation:fade 350ms both;-webkit-backdrop-filter:blur
   <nav class="nav" aria-label="Utama">
     <a class="wordmark" href="#atas">Rojes Girsang</a>
     <ul><li><a href="#proyek">Proyek</a></li><li><a href="#keahlian">Keahlian</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#kontak">Kontak</a></li></ul>
+    <div class="lang" data-l="en" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button></div>
   </nav>
 </div></div>
 <div class="container">
@@ -434,7 +456,9 @@ dialog.pm[open]::backdrop{animation:fade 350ms both;-webkit-backdrop-filter:blur
     <div>
       <h1>Otomatisasi yang bekerja sendiri.</h1>
       <p class="lead">Lulusan D3 Informatika USU yang membuat program Python dan web PHP.</p>
+      <p class="hero-note">Saya membuat alat kecil yang menggantikan pekerjaan berulang: merapikan file, menyaring berita, dan mengubah data penjualan menjadi grafik. Kodenya terbuka di GitHub.</p>
       <div class="actions"><a class="btn btn--primary" href="#proyek">Lihat proyek</a><a class="btn btn--secondary" href="#kontak">Hubungi saya</a></div>
+      <dl class="hero-stats"><div><dt>IPK, Cum Laude</dt><dd>3,61</dd></div><div><dt>Proyek di GitHub</dt><dd>3</dd></div><div class="open"><dt>Kerja penuh waktu, remote, freelance</dt><dd>Terbuka</dd></div></dl>
     </div>
     <div class="stage">
       <span class="obj file f1" aria-hidden="true"><b>.pdf</b><i>laporan</i></span>
@@ -520,7 +544,12 @@ for berkas in Path("Unduhan").iterdir():
       <h2 id="h-tentang">Tentang</h2>
       <p class="lead">Saya suka menemukan pekerjaan yang berulang, lalu menulis program yang mengerjakannya.</p>
       <p>Di kampus saya mendalami pemrograman web, basis data, jaringan, dan kriptografi. Di luar kelas, saya membangun alat kecil yang benar-benar dipakai.</p>
+      <p>Saya lulus D3 Teknik Informatika Universitas Sumatera Utara pada 25 Juni 2026, dengan IPK 3,61 dan predikat Cum Laude. Dari Pemrograman Web I dan II sampai basis data dan jaringan, saya terbiasa mengerjakan hal yang harus benar-benar berjalan, bukan hanya lulus ujian.</p>
+      <p>Tiga proyek di halaman ini lahir dari kebiasaan itu: dashboard untuk membaca data penjualan, penyaring berita dari RSS, dan perapi file yang memindahkan berkas ke folder yang tepat. Semuanya saya tulis dengan Python dan diuji dengan pytest.</p>
+      <p>Saya mencari pekerjaan yang memberi ruang untuk otomatisasi, pengolahan data, dan pengembangan web, baik penuh waktu, remote, maupun freelance.</p>
       <dl class="facts">
+        <div style="--i:0"><dt>Pendidikan</dt><dd>D3 Teknik Informatika, Universitas Sumatera Utara</dd></div>
+        <div style="--i:1"><dt>Fokus</dt><dd>Otomatisasi Python, pengolahan data, web PHP</dd></div>
         <div style="--i:0"><dt>Lahir</dt><dd>Bekasi, 16 September 2005</dd></div>
         <div style="--i:1"><dt>Status</dt><dd>Terbuka untuk kerja penuh waktu, remote, dan freelance</dd></div>
       </dl>
@@ -558,7 +587,7 @@ for berkas in Path("Unduhan").iterdir():
   var ip=$('#ipk');
   if(ip&&!reduce&&'IntersectionObserver' in window){
     var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
-      var t0=performance.now(),d=1400;(function tick(t){var p=Math.min((t-t0)/d,1),v=3.61*(1-Math.pow(1-p,3));ip.textContent=v.toFixed(2).replace('.',',');if(p<1)requestAnimationFrame(tick)})(t0)})},{threshold:.5});
+      var t0=performance.now(),d=1400;(function tick(t){var p=Math.min((t-t0)/d,1),v=3.61*(1-Math.pow(1-p,3));ip.textContent=(lang==='en'?v.toFixed(2):v.toFixed(2).replace('.',','));if(p<1)requestAnimationFrame(tick)})(t0)})},{threshold:.5});
     co.observe(ip);
   }
   // kode yang diketik
@@ -609,10 +638,10 @@ for berkas in Path("Unduhan").iterdir():
   function open(key,btn){
     var p=PROYEK[key];if(!p||!dlg.showModal)return;last=btn;var g=p.gambar;
     body.innerHTML='<div class="grid"><div><img class="shot" id="pmImg" src="'+esc(g[0][0])+'" alt="'+esc(g[0][1])+'"><p class="cap" id="pmCap">'+esc(g[0][1])+'</p>'+
-      (g.length>1?'<div class="thumbs">'+g.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-label="Lihat gambar '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'><img src="'+esc(x[0])+'" alt=""></button>'}).join('')+'</div>':'')+
-      '</div><div><p class="cap">'+esc(p.tipe)+'</p><h3 id="pmTitle">'+esc(p.judul)+'</h3><p>'+esc(p.desk)+'</p><h4>Fitur</h4><ul>'+p.fitur.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+
-      '</ul><h4>Yang dipakai</h4><dl>'+p.alat.map(function(a){return '<div><dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd></div>'}).join('')+
-      '</dl><a class="btn btn--primary" href="https://github.com/RojesGrsng/'+esc(p.gh)+'" target="_blank" rel="noopener">Lihat kode di GitHub</a></div></div>';
+      (g.length>1?'<div class="thumbs">'+g.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-label="'+T('Lihat gambar')+' '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'><img src="'+esc(x[0])+'" alt=""></button>'}).join('')+'</div>':'')+
+      '</div><div><p class="cap">'+esc(p.tipe)+'</p><h3 id="pmTitle">'+esc(p.judul)+'</h3><p>'+esc(p.desk)+'</p><h4>'+T('Fitur')+'</h4><ul>'+p.fitur.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+
+      '</ul><h4>'+T('Yang dipakai')+'</h4><dl>'+p.alat.map(function(a){return '<div><dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd></div>'}).join('')+
+      '</dl><a class="btn btn--primary" href="https://github.com/RojesGrsng/'+esc(p.gh)+'" target="_blank" rel="noopener">'+T('Lihat kode di GitHub')+'</a></div></div>';
     body.onclick=function(e){var b=e.target.closest('.thumbs button');if(!b)return;var i=+b.dataset.i;
       $('#pmImg').src=g[i][0];$('#pmImg').alt=g[i][1];$('#pmCap').textContent=g[i][1];
       $$('.thumbs button',body).forEach(function(t){t.removeAttribute('aria-current')});b.setAttribute('aria-current','true')};
@@ -644,7 +673,7 @@ for berkas in Path("Unduhan").iterdir():
     function marq(){var y=window.scrollY||0;boost=boost*.92+Math.abs(y-lastY)*.1;lastY=y;
       var r=1+Math.min(boost,7);anims.forEach(function(a){a.playbackRate=r});
       if(boost>.03)requestAnimationFrame(marq);else{anims.forEach(function(a){a.playbackRate=1});going=false}}
-    addEventListener('load',function(){anims=$$('.marq .track').map(function(t){return t.getAnimations()[0]}).filter(Boolean)});
+    addEventListener('load',function(){anims=$$('.marq .track').map(function(t){return t.getAnimations&&t.getAnimations()[0]}).filter(Boolean)});
     addEventListener('scroll',function(){if(!going&&anims.length){going=true;requestAnimationFrame(marq)}},{passive:true});
   }
 
@@ -673,6 +702,36 @@ for berkas in Path("Unduhan").iterdir():
       im.style.translate='0 '+(((r.top+r.height/2)/vh-.5)*-34).toFixed(1)+'px'})}
     addEventListener('scroll',function(){if(!pt){pt=true;requestAnimationFrame(par)}},{passive:true});par();
   }
+
+  // ===== bahasa: Inggris sebagai bawaan, tombol EN/ID =====
+  var EN={"Lewati ke proyek": "Skip to projects", "Utama": "Main", "Proyek": "Projects", "Keahlian": "Skills", "Tentang": "About", "Kontak": "Contact", "Lulusan D3 Informatika USU yang membuat program Python dan web PHP.": "Diploma (D3) Informatics graduate from USU who builds Python programs and PHP web apps.", "Saya membuat alat kecil yang menggantikan pekerjaan berulang: merapikan file, menyaring berita, dan mengubah data penjualan menjadi grafik. Kodenya terbuka di GitHub.": "I build small tools that take over repetitive work: organizing files, filtering news, and turning sales data into charts. The code is open on GitHub.", "Lihat proyek": "View projects", "Hubungi saya": "Contact me", "IPK, Cum Laude": "GPA, Cum Laude", "Proyek di GitHub": "Projects on GitHub", "Kerja penuh waktu, remote, freelance": "Full-time, remote, freelance", "Terbuka": "Open", "Ilustrasi": "Illustration", "Contoh kode Python untuk merapikan file": "Python code example that organizes files", "Sebelum": "Before", "Sesudah": "After", "Dokumen/": "Documents/", "Gambar/": "Images/", "Dokumen": "Documents", "Gambar": "Images", "Lihat detail Dashboard Penjualan": "View details of Sales Dashboard", "Lihat detail Penyaring Berita": "View details of News Filter", "Lihat detail Perapi File": "View details of File Organizer", "Dashboard penjualan dengan angka ringkasan dan grafik": "Sales dashboard with summary figures and charts", "Aplikasi Penyaring Berita dengan pilihan sumber dan topik": "News Filter app with source and topic options", "Aplikasi desktop Perapi File dengan pratinjau folder tujuan": "File Organizer desktop app with a destination folder preview", "Dashboard Penjualan": "Sales Dashboard", "Data penjualan jadi angka ringkasan, grafik, dan tabel yang bisa disaring.": "Sales data turned into summary figures, charts, and filterable tables.", "Penyaring Berita": "News Filter", "Mengunduh berita dari RSS, menyaring per topik, menyimpannya sebagai CSV untuk Excel.": "Downloads news from RSS, filters it by topic, and saves it as a CSV for Excel.", "Perapi File": "File Organizer", "Mengelompokkan file ke folder menurut jenisnya, dengan pratinjau sebelum dipindahkan.": "Sorts files into folders by type, with a preview before anything is moved.", "Lihat detail": "View details", "Kode": "Code", "Bidang": "Field", "Rincian": "Details", "Otomatisasi, pengolahan data, aplikasi desktop dan web.": "Automation, data processing, desktop and web apps.", "Web dan PHP": "Web and PHP", "Pemrograman Web I dan II, dari tampilan sampai server.": "Web Programming I and II, from the interface to the server.", "Basis data": "Databases", "Perancangan dan pengelolaan basis data untuk aplikasi.": "Designing and managing databases for applications.", "Keamanan": "Security", "Kriptografi dan dasar keamanan informasi.": "Cryptography and information security basics.", "Enkripsi, hash": "Encryption, hash", "Enkripsi": "Encryption", "Jaringan": "Networking", "Jaringan komputer dan perancangan jaringan.": "Computer networks and network design.", "Ringkasan akademik": "Academic summary", "IPK 3,61": "GPA 3.61", "3,61": "3.61", "IPK, D3 Teknik Informatika USU": "GPA, D3 Informatics Engineering, USU", "117 SKS, Dengan Pujian (Cum Laude)": "117 credits, With Honors (Cum Laude)", "Lulus 25 Juni 2026": "Graduated 25 June 2026", "Foto Rojes Septiand Girsang": "Photo of Rojes Septiand Girsang", "Saya suka menemukan pekerjaan yang berulang, lalu menulis program yang mengerjakannya.": "I like finding repetitive work, then writing programs that do it for me.", "Di kampus saya mendalami pemrograman web, basis data, jaringan, dan kriptografi. Di luar kelas, saya membangun alat kecil yang benar-benar dipakai.": "At university I studied web programming, databases, networking, and cryptography. Outside class, I build small tools that actually get used.", "Saya lulus D3 Teknik Informatika Universitas Sumatera Utara pada 25 Juni 2026, dengan IPK 3,61 dan predikat Cum Laude. Dari Pemrograman Web I dan II sampai basis data dan jaringan, saya terbiasa mengerjakan hal yang harus benar-benar berjalan, bukan hanya lulus ujian.": "I graduated with a D3 in Informatics Engineering from Universitas Sumatera Utara on 25 June 2026, with a GPA of 3.61 and Cum Laude honors. From Web Programming I and II to databases and networking, I'm used to working on things that have to actually run, not just pass an exam.", "Tiga proyek di halaman ini lahir dari kebiasaan itu: dashboard untuk membaca data penjualan, penyaring berita dari RSS, dan perapi file yang memindahkan berkas ke folder yang tepat. Semuanya saya tulis dengan Python dan diuji dengan pytest.": "The three projects on this page come from that habit: a dashboard for reading sales data, a news filter that pulls from RSS, and a file organizer that moves files into the right folders. All of them are written in Python and tested with pytest.", "Saya mencari pekerjaan yang memberi ruang untuk otomatisasi, pengolahan data, dan pengembangan web, baik penuh waktu, remote, maupun freelance.": "I'm looking for work that leaves room for automation, data processing, and web development, whether full-time, remote, or freelance.", "Pendidikan": "Education", "D3 Teknik Informatika, Universitas Sumatera Utara": "D3 Informatics Engineering, Universitas Sumatera Utara", "Fokus": "Focus", "Otomatisasi Python, pengolahan data, web PHP": "Python automation, data processing, PHP web", "Lahir": "Born", "Terbuka untuk kerja penuh waktu, remote, dan freelance": "Open to full-time, remote, and freelance work", "Punya pekerjaan untuk diotomatisasi?": "Got work that could be automated?", "Kirim pesan singkat tentang kebutuhanmu. Saya balas secepatnya.": "Send a short message about what you need. I'll reply as soon as I can.", "Kembali ke atas": "Back to top", "Tutup": "Close", "Lihat gambar": "View image", "Fitur": "Features", "Yang dipakai": "Tools used", "Lihat kode di GitHub": "View code on GitHub"}, PEN={"dashboard": {"tipe": "Web app", "judul": "Sales Dashboard", "desk": "A web app that reads sales data, filters it, and shows it as summary figures, charts, and a table. All built-in data is dummy data.", "cap": ["Summary of revenue, transactions, units sold, and monthly trend. Summary figures and charts.", "Category filter set to Home Appliances and Furniture: the charts show only the selected data."], "fitur": ["Filter by date, region, city, category, product, and transaction value", "Dummy data of 5,000 transactions, 38 cities, and 6 categories", "Upload CSV or Excel files, up to 2 MB, with file content checks", "Download the filtered result as CSV"], "alat": ["The programming language.", "Web interface: filters, summary cards, charts, and table.", "Generates dummy data, reads uploaded files, and computes summaries.", "Charts.", "Automated tests for calculations and uploaded files."]}, "penyaring": {"tipe": "Web app", "judul": "News Filter", "desk": "A web app that downloads news from RSS, filters it by topic, and saves it as a CSV that opens neatly in Excel.", "cap": ["Choose sources, topics to show, and topics to exclude. In this example: 113 articles downloaded, 25 match the filter.", "Results sorted from newest, with a topic badge on every headline.", "The downloaded CSV opens in Excel with the correct columns right away."], "fitur": ["Download one feed or all feeds at once; a failed feed doesn't stop the others", "Ten topics to show or exclude, recognizing Indonesian and English words", "Duplicate articles are removed and the newest news is always on top", "CSV ready for Indonesian Excel, with protection against malicious formulas", "Downloaded results are cached for 5 minutes so news servers aren't flooded with requests"], "alat": ["The programming language.", "Web app and temporary storage of downloaded results.", "Downloads news from RSS feeds.", "Processes results and builds the CSV file.", "Tests for filtering logic, CSV, and web routes."]}, "perapi": {"tipe": "Desktop app", "judul": "File Organizer", "desk": "A desktop app that sorts files into folders by type, with a preview before anything is moved.", "cap": ["Preview of files and their destination folders before organizing.", "Before: all sample files mixed together.", "After: files grouped by type."], "fitur": ["Choose a folder from the desktop interface or run it from the terminal", "Preview before files are moved", "Undo the last organizing run", "Files with the same name are never overwritten"], "alat": ["The programming language.", "Desktop interface.", "Reads and moves files.", "Records move history so it can be undone.", "Automated tests."]}}, PID=JSON.parse(JSON.stringify(PROYEK)), lang='en';
+  function T(k){return lang==='en'&&EN[k]?EN[k]:k}
+  function setH1(l){var h=$('.hero h1');if(!h)return;var t=l==='en'?'Automation that works by itself.':'Otomatisasi yang bekerja sendiri.';
+    h.setAttribute('aria-label',t);h.innerHTML=t.split(/\s+/).map(function(w,i){return '<span class="w" aria-hidden="true"><span style="--d:'+i+'">'+w+'</span></span>'}).join(' ')}
+  function apply(l){
+    lang=l;document.documentElement.lang=l;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;
+      return (!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName)||(p.closest&&p.closest('#livecode,#ipk,#pmBody,.hero h1')))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),ns=[],n;
+    while((n=w.nextNode()))ns.push(n);
+    ns.forEach(function(n){if(!n._o){var t=n.nodeValue.trim();if(EN.hasOwnProperty(t))n._o=t}
+      if(n._o){var v=l==='en'?EN[n._o]:n._o;n.nodeValue=n.nodeValue.replace(/\S[\s\S]*\S|\S/,function(){return v})}});
+    $$('[alt],[aria-label]').forEach(function(el){['alt','aria-label'].forEach(function(a){if(!el.hasAttribute(a))return;
+      el._oa=el._oa||{};if(!(a in el._oa)){var v0=el.getAttribute(a);if(EN.hasOwnProperty(v0))el._oa[a]=v0}
+      if(a in el._oa)el.setAttribute(a,l==='en'?EN[el._oa[a]]:el._oa[a])})});
+    setH1(l);
+    if(ip&&/3[.,]61$/.test(ip.textContent))ip.textContent=l==='en'?'3.61':'3,61';
+    document.title=l==='en'?'Rojes Septiand Girsang | Python Automation and PHP Web':'Rojes Septiand Girsang | Otomatisasi Python dan Web PHP';
+    var md=$('meta[name="description"]');if(md)md.setAttribute('content',l==='en'?'Rojes Septiand Girsang, a D3 Informatics Engineering graduate of Universitas Sumatera Utara (GPA 3.61, Cum Laude) focused on Python automation, web development, and PHP.':'Rojes Septiand Girsang, lulusan D3 Teknik Informatika Universitas Sumatera Utara (IPK 3,61, Cum Laude) yang fokus pada otomatisasi Python, pengembangan web, dan PHP.');
+    var tp=$('textPath');if(tp)tp.textContent=l==='en'?'OPEN TO WORK \u2022 REMOTE \u2022 FREELANCE \u2022':'TERBUKA UNTUK KERJA \u2022 REMOTE \u2022 FREELANCE \u2022';
+    Object.keys(PID).forEach(function(k){var o=PID[k],e=PEN[k];
+      PROYEK[k]=l==='en'?{tipe:e.tipe,judul:e.judul,gh:o.gh,desk:e.desk,gambar:o.gambar.map(function(g,i){return [g[0],e.cap[i]]}),fitur:e.fitur,alat:o.alat.map(function(a,i){return [a[0],e.alat[i]]})}:o});
+    var lg=$('.lang');if(lg){lg.setAttribute('data-l',l);$$('button',lg).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')})}
+  }
+  apply('en');
+  $$('.lang button').forEach(function(b){b.addEventListener('click',function(){var l=b.dataset.l;if(l===lang)return;
+    var de=document.documentElement;
+    if(reduce){apply(l);return}
+    de.classList.add('swapping');setTimeout(function(){apply(l);de.classList.remove('swapping')},200)})});
 })();
 </script>
 </body>
